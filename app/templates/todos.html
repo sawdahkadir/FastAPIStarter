@@ -1,0 +1,59 @@
+{% extends "authenticated-base.html" %}
+
+{% block external_js %}
+<script src="{{ url_for('static', path='js/todos.js')}}"></script>
+{% endblock %}
+
+
+{% block subpage_content %}
+
+    <div class="container" id="content">
+        <div class="row mb-4">
+            <div class="col-md-8">
+                <h2>My Todos</h2>
+            </div>
+            <div class="col-md-4 text-end">
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addTodoModal">
+                    <span class="material-symbols-outlined align-middle">add</span> Add Todo
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div id="todos-container" class="list-group">
+                    <!-- Todos will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Todo Modal -->
+    <div class="modal fade" id="addTodoModal" tabindex="-1" aria-labelledby="addTodoModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="addTodoModalLabel">Add New Todo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addTodoForm">
+                        <div class="mb-3">
+                            <label for="todoTitle" class="form-label">Title</label>
+                            <input type="text" class="form-control" id="todoTitle" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="todoDescription" class="form-label">Description (optional)</label>
+                            <textarea class="form-control" id="todoDescription" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="addTodo()">Add Todo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
